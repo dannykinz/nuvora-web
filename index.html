@@ -1,0 +1,2477 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Nuvora preventive health testing and guidance." />
+        <title>Nuvora — Know Your Body</title>
+        <style>
+            :root {
+                color-scheme: dark;
+                --paper: #f6f5f1;
+                --ink: #090909;
+                --muted: rgba(255, 255, 255, 0.76);
+                --accent: #ff8000;
+                --accent-deep: #c95100;
+                --accent-border: #ff830e;
+                --accent-shadow: rgba(41, 16, 6, 0.675);
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                margin: 0;
+                min-width: 320px;
+                background: #050505;
+                color: white;
+                font-family:
+                    Inter,
+                    ui-sans-serif,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    'Segoe UI',
+                    Arial,
+                    sans-serif;
+            }
+
+            body::after {
+                content: '';
+                position: fixed;
+                z-index: 2147483647;
+                inset: 0;
+                pointer-events: none;
+                opacity: 0.2;
+                background-image: url('assets/noise-overlay.avif');
+                background-repeat: repeat;
+                background-size: 260px auto;
+                mix-blend-mode: screen;
+                filter: contrast(155%) brightness(118%);
+            }
+
+            a {
+                color: inherit;
+            }
+
+            .hero {
+                position: relative;
+                min-height: 100svh;
+                overflow: hidden;
+                isolation: isolate;
+                background: #050505 url('assets/nuvora-runner-hero-monochrome.png') center center /
+                    cover no-repeat;
+            }
+
+            .hero::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                background:
+                    radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.38) 78%),
+                    linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.16));
+            }
+
+            .nav-wrap {
+                position: fixed;
+                z-index: 2147483646;
+                top: 22px;
+                left: 50%;
+                width: min(calc(100% - 40px), 720px);
+                min-width: 0;
+                margin: 0;
+                transform: translateX(-50%);
+                transition:
+                    top 0.28s ease,
+                    width 0.28s ease;
+            }
+
+            .nav {
+                height: 60px;
+                padding: 6px 8px 6px 28px;
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr) auto;
+                align-items: center;
+                column-gap: 32px;
+                border: 1px solid rgba(255, 255, 255, 0.24);
+                border-radius: 999px;
+                background: rgba(11, 13, 14, 0.5);
+                box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
+                backdrop-filter: blur(16px) saturate(145%);
+                -webkit-backdrop-filter: blur(16px) saturate(145%);
+                transition:
+                    background 0.28s ease,
+                    border-color 0.28s ease,
+                    box-shadow 0.28s ease,
+                    backdrop-filter 0.28s ease;
+            }
+
+            .nav-wrap.is-scrolled {
+                top: 12px;
+                width: min(calc(100% - 32px), 860px);
+            }
+            .nav-wrap.is-scrolled .nav {
+                border-color: rgba(255, 255, 255, 0.3);
+                background: rgba(8, 10, 10, 0.76);
+                box-shadow:
+                    0 14px 42px rgba(0, 0, 0, 0.36),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(24px) saturate(170%);
+                -webkit-backdrop-filter: blur(24px) saturate(170%);
+            }
+
+            .brand {
+                margin-right: 0;
+                text-decoration: none;
+                font-size: 28px;
+                line-height: 1;
+                font-weight: 800;
+                font-style: italic;
+                letter-spacing: -1.4px;
+            }
+
+            .nav-links {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 26px;
+            }
+
+            .nav-links a {
+                text-decoration: none;
+                font-size: 15px;
+                font-weight: 400;
+                white-space: nowrap;
+            }
+
+            .nav-links a:hover,
+            .nav-links a:focus-visible {
+                opacity: 0.7;
+            }
+
+            .waitlist {
+                height: 46px;
+                padding: 0 24px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(255, 255, 255, 0.95);
+                border-radius: 999px;
+                background: linear-gradient(180deg, #fff 0%, #e7e7e7 100%);
+                color: var(--ink);
+                text-decoration: none;
+                font-size: 15px;
+                font-weight: 700;
+                white-space: nowrap;
+                box-shadow:
+                    0 1px 2px rgba(0, 0, 0, 0.22),
+                    0 5px 12px rgba(0, 0, 0, 0.22),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+                transition:
+                    transform 0.2s ease,
+                    box-shadow 0.2s ease,
+                    filter 0.2s ease;
+            }
+
+            .waitlist:hover {
+                transform: translateY(-1px);
+                filter: brightness(1.03);
+                box-shadow:
+                    0 2px 3px rgba(0, 0, 0, 0.24),
+                    0 8px 16px rgba(0, 0, 0, 0.25),
+                    inset 0 1px 0 #fff;
+            }
+            .waitlist:active {
+                transform: translateY(1px);
+                box-shadow:
+                    0 1px 2px rgba(0, 0, 0, 0.2),
+                    inset 0 2px 4px rgba(0, 0, 0, 0.12);
+            }
+
+            .hero-content {
+                position: relative;
+                z-index: 2;
+                width: min(1180px, 90vw);
+                margin: 0 auto;
+                padding: 190px 0 68px;
+                text-align: center;
+            }
+
+            h1 {
+                margin: 0 auto;
+                max-width: 900px;
+                font-size: clamp(84px, 6.85vw, 105px);
+                line-height: 0.92;
+                letter-spacing: -0.055em;
+                font-weight: 800;
+                text-transform: uppercase;
+            }
+
+            .hero-line {
+                display: block;
+                white-space: nowrap;
+            }
+
+            .lead {
+                max-width: 670px;
+                margin: 28px auto 32px;
+                font-size: 20px;
+                line-height: 1.49;
+                letter-spacing: -0.02em;
+                font-weight: 500;
+                color: rgba(255, 255, 255, 0.87);
+                text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+            }
+
+            .actions {
+                width: max-content;
+                margin-inline: auto;
+            }
+
+            .primary-cta,
+            .plan-button,
+            .cta-button {
+                padding: 14px 26px;
+                border: 2px solid var(--accent-border);
+                border-radius: 999px;
+                background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+                color: #fff;
+                text-decoration: none;
+                font-size: 18px;
+                font-weight: 700;
+                box-shadow:
+                    var(--accent-shadow) 0 0.602187px 1.08394px -1.16667px,
+                    rgba(41, 16, 6, 0.608) 0 2.28853px 4.11936px -2.33333px,
+                    rgba(41, 16, 6, 0.3) 0 10px 18px -3.5px,
+                    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+                    inset 0 -2px 0 rgba(92, 31, 0, 0.28);
+                transition:
+                    transform 0.2s ease,
+                    box-shadow 0.2s ease,
+                    filter 0.2s ease;
+            }
+
+            .primary-cta:hover,
+            .plan-button:hover,
+            .cta-button:hover {
+                transform: translateY(-2px);
+                filter: saturate(1.08) brightness(1.04);
+                box-shadow:
+                    rgba(41, 16, 6, 0.55) 0 2px 3px -1px,
+                    rgba(41, 16, 6, 0.52) 0 6px 12px -3px,
+                    rgba(41, 16, 6, 0.38) 0 16px 24px -6px,
+                    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                    inset 0 -2px 0 rgba(92, 31, 0, 0.28);
+            }
+
+            .primary-cta:active,
+            .plan-button:active,
+            .cta-button:active {
+                transform: translateY(1px);
+                box-shadow:
+                    rgba(41, 16, 6, 0.5) 0 1px 2px,
+                    inset 0 2px 4px rgba(76, 24, 0, 0.32),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            }
+
+            .primary-cta {
+                width: max-content;
+                min-width: 292px;
+                min-height: 52px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .arrow {
+                font-size: 27px;
+                line-height: 0;
+                font-weight: 400;
+                transform: translateY(-1px);
+            }
+
+            .insight-card {
+                display: none;
+                position: absolute;
+                z-index: 3;
+                right: 4.15vw;
+                bottom: 5.2vh;
+                width: 313px;
+                min-height: 385px;
+                padding: 38px 35px 28px;
+                overflow: hidden;
+                isolation: isolate;
+                border: 1px solid rgba(255, 255, 255, 0.62);
+                border-radius: 32px;
+                background: linear-gradient(
+                    152deg,
+                    rgba(255, 255, 255, 0.3) 0%,
+                    rgba(255, 255, 255, 0.09) 34%,
+                    rgba(255, 255, 255, 0.14) 58%,
+                    rgba(8, 10, 12, 0.5) 100%
+                );
+                color: #fff;
+                box-shadow:
+                    0 34px 84px rgba(0, 0, 0, 0.46),
+                    0 9px 26px rgba(0, 0, 0, 0.27),
+                    inset 2px 2px 1px rgba(255, 255, 255, 0.54),
+                    inset -2px -2px 1px rgba(0, 0, 0, 0.2),
+                    inset 0 0 32px rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(36px) saturate(195%) brightness(0.94) contrast(1.06);
+                -webkit-backdrop-filter: blur(36px) saturate(195%) brightness(0.94) contrast(1.06);
+            }
+
+            .insight-card::before {
+                content: '';
+                position: absolute;
+                z-index: 0;
+                inset: 0;
+                border-radius: inherit;
+                pointer-events: none;
+                background:
+                    radial-gradient(ellipse at 9% 0%, rgba(255, 255, 255, 0.68), transparent 31%),
+                    radial-gradient(ellipse at 96% 100%, rgba(255, 128, 0, 0.15), transparent 36%),
+                    linear-gradient(
+                        118deg,
+                        rgba(255, 255, 255, 0.12),
+                        transparent 38%,
+                        rgba(255, 255, 255, 0.05) 68%,
+                        transparent
+                    );
+            }
+
+            .insight-card::after {
+                content: '';
+                position: absolute;
+                z-index: 1;
+                top: -65px;
+                left: -15%;
+                width: 130%;
+                height: 125px;
+                pointer-events: none;
+                border-radius: 50%;
+                background: linear-gradient(
+                    180deg,
+                    rgba(255, 255, 255, 0.52),
+                    rgba(255, 255, 255, 0.12) 46%,
+                    transparent 75%
+                );
+                box-shadow: 0 12px 30px rgba(255, 255, 255, 0.1);
+                transform: rotate(-4deg);
+            }
+
+            .insight-card > * {
+                position: relative;
+                z-index: 2;
+            }
+
+            .card-label {
+                margin: 0 0 11px;
+                font-size: 14px;
+                line-height: 1.2;
+                font-weight: 700;
+                letter-spacing: 0.11em;
+                color: #fff;
+                text-shadow: 0 1px 10px rgba(0, 0, 0, 0.52);
+            }
+
+            .stat {
+                margin: 0 0 9px;
+                font-size: 95px;
+                line-height: 0.95;
+                font-weight: 800;
+                letter-spacing: -0.07em;
+                color: #fff;
+                text-shadow:
+                    0 2px 12px rgba(0, 0, 0, 0.58),
+                    0 0 34px rgba(255, 128, 0, 0.13);
+            }
+
+            .card-copy {
+                margin: 0;
+                font-size: 18px;
+                line-height: 1.45;
+                color: rgba(255, 255, 255, 0.91);
+                text-shadow: 0 1px 8px rgba(0, 0, 0, 0.52);
+            }
+
+            .card-note {
+                margin: 27px 0 0;
+                padding-top: 19px;
+                border-top: 1px solid rgba(255, 255, 255, 0.2);
+                font-size: 15.5px;
+                line-height: 1.42;
+                color: rgba(255, 255, 255, 0.66);
+            }
+
+            .page-section {
+                position: relative;
+                min-height: 100svh;
+                padding: 52px 4.45vw 36px;
+                overflow: hidden;
+                background: #060707;
+            }
+
+            main > section + section {
+                margin-top: 100px;
+            }
+
+            .page-section::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                opacity: 0.28;
+                background-image: radial-gradient(
+                    rgba(255, 255, 255, 0.09) 0.65px,
+                    transparent 0.65px
+                );
+                background-size: 4px 4px;
+                mix-blend-mode: soft-light;
+            }
+
+            .section-inner {
+                position: relative;
+                z-index: 1;
+                max-width: 1440px;
+                margin: 0 auto;
+            }
+            .kicker {
+                margin: 0 0 22px;
+                color: #d7d7d7;
+                font:
+                    500 14px/1.2 ui-monospace,
+                    SFMono-Regular,
+                    Menlo,
+                    Consolas,
+                    monospace;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+            }
+            .kicker.lime {
+                color: var(--accent);
+            }
+            .section-title {
+                margin: 0;
+                font-size: clamp(54px, 4.8vw, 76px);
+                line-height: 0.95;
+                letter-spacing: -0.055em;
+            }
+            .section-copy {
+                color: #c6c6c6;
+                font-size: 19px;
+                line-height: 1.47;
+            }
+            .lime-text {
+                color: var(--accent);
+            }
+            .outline-panel {
+                border: 1px solid rgba(255, 255, 255, 0.23);
+                background: linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.045),
+                    rgba(255, 255, 255, 0.015)
+                );
+            }
+
+            /* Why Nuvora exists */
+            .why-grid {
+                display: grid;
+                grid-template-columns: 41% 1fr;
+                gap: 7%;
+                align-items: start;
+            }
+            .why-copy .section-title {
+                max-width: 590px;
+                font-size: clamp(54px, 4.9vw, 76px);
+                text-transform: uppercase;
+            }
+            .why-copy .section-copy {
+                max-width: 520px;
+                margin: 14px 0 42px;
+            }
+            .why-image {
+                height: 710px;
+                border: 1px solid rgba(255, 255, 255, 0.28);
+                border-radius: 34px;
+                overflow: hidden;
+            }
+            .why-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: 57% center;
+            }
+            .risk-stack {
+                max-width: 510px;
+                display: grid;
+                gap: 12px;
+            }
+            .risk-card {
+                min-height: 140px;
+                padding: 25px 32px;
+                border-radius: 29px;
+                display: grid;
+                grid-template-columns: 172px 1fr;
+                align-items: center;
+            }
+            .risk-card.light {
+                background: #f4f3ef;
+                color: #090909;
+            }
+            .risk-card.dark {
+                border: 1px solid rgba(255, 255, 255, 0.24);
+                background: linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.15),
+                    rgba(255, 255, 255, 0.035)
+                );
+                box-shadow:
+                    0 20px 52px rgba(0, 0, 0, 0.28),
+                    inset 1px 1px 0 rgba(255, 255, 255, 0.22),
+                    inset -1px -1px 0 rgba(0, 0, 0, 0.18);
+                backdrop-filter: blur(22px) saturate(150%);
+                -webkit-backdrop-filter: blur(22px) saturate(150%);
+            }
+            .risk-number {
+                font-size: 76px;
+                font-weight: 800;
+                line-height: 0.85;
+                letter-spacing: -0.07em;
+                border-right: 1px solid rgba(127, 127, 127, 0.45);
+            }
+            .risk-number span {
+                font-size: 0.65em;
+            }
+            .risk-card p {
+                margin: 0;
+                padding-left: 30px;
+                font-size: 16px;
+                line-height: 1.4;
+            }
+            /* Optimization */
+            .optimization {
+                background: radial-gradient(circle at 68% 22%, #171714 0, #070808 42%, #050606 72%);
+            }
+            .optimization-top {
+                display: grid;
+                grid-template-columns: 45% 1fr;
+                min-height: 530px;
+                gap: 3%;
+            }
+            .optimization-copy {
+                padding: 0 0 24px 0.5%;
+            }
+            .optimization-copy .section-title {
+                max-width: 650px;
+                font-size: clamp(59px, 5.25vw, 81px);
+            }
+            .optimization-copy .section-copy {
+                max-width: 540px;
+                margin: 23px 0 13px;
+            }
+            .optimization-copy b {
+                font-size: 18px;
+                line-height: 1.45;
+            }
+            .optimization-photo {
+                position: relative;
+                overflow: visible;
+            }
+            .optimization-photo img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: 63% center;
+                -webkit-mask-image: radial-gradient(
+                    ellipse 88% 96% at 58% 44%,
+                    #000 54%,
+                    rgba(0, 0, 0, 0.92) 66%,
+                    transparent 100%
+                );
+                mask-image: radial-gradient(
+                    ellipse 88% 96% at 58% 44%,
+                    #000 54%,
+                    rgba(0, 0, 0, 0.92) 66%,
+                    transparent 100%
+                );
+            }
+            .quote-card {
+                position: absolute;
+                z-index: 2;
+                top: 46px;
+                right: 10px;
+                width: 222px;
+                padding: 26px 29px 30px;
+                border: 1px solid rgba(255, 255, 255, 0.45);
+                border-radius: 20px;
+                background: rgba(8, 8, 8, 0.65);
+                backdrop-filter: blur(9px);
+            }
+            .quote-mark {
+                margin: 0;
+                color: #858585;
+                font-size: 62px;
+                line-height: 0.6;
+                font-weight: 800;
+            }
+            .quote-card blockquote {
+                margin: 22px 0;
+                font-size: 25px;
+                line-height: 1.35;
+            }
+            .quote-card small {
+                color: #ccc;
+            }
+            .metric-grid {
+                padding-top: 14px;
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 28px;
+            }
+            .metric-card {
+                position: relative;
+                min-height: 290px;
+                padding: 16px 25px 14px;
+                overflow: hidden;
+                border: 1px solid rgba(255, 255, 255, 0.24);
+                border-radius: 20px;
+                background: linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.13),
+                    rgba(255, 255, 255, 0.028)
+                );
+                box-shadow:
+                    0 18px 50px rgba(0, 0, 0, 0.25),
+                    inset 1px 1px 0 rgba(255, 255, 255, 0.18),
+                    inset -1px -1px 0 rgba(0, 0, 0, 0.18);
+                backdrop-filter: blur(22px) saturate(150%);
+                -webkit-backdrop-filter: blur(22px) saturate(150%);
+            }
+            .metric-card::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                background: radial-gradient(
+                    circle at 16% 0,
+                    rgba(255, 255, 255, 0.11),
+                    transparent 42%
+                );
+            }
+            .metric-card > * {
+                position: relative;
+                z-index: 1;
+            }
+            .metric-icon {
+                color: var(--accent);
+                font-size: 32px;
+            }
+            .metric-value {
+                margin: 5px 0 0;
+                color: var(--accent);
+                font-size: clamp(60px, 5vw, 78px);
+                line-height: 1;
+                font-weight: 800;
+                letter-spacing: -0.06em;
+            }
+            .metric-card p {
+                margin: 2px 0;
+                color: #d0d0d0;
+                font-size: 18px;
+                line-height: 1.45;
+            }
+            .metric-card small {
+                display: block;
+                margin-top: 20px;
+                color: #a4a4a4;
+                font:
+                    500 12px/1.2 ui-monospace,
+                    monospace;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+            }
+            /* How it works */
+            .journey-head {
+                display: grid;
+                grid-template-columns: 57% 1fr;
+                align-items: end;
+                margin-bottom: 32px;
+            }
+            .journey-head .section-title {
+                font-size: clamp(62px, 5.2vw, 82px);
+            }
+            .journey-head .section-copy {
+                margin: 0 0 13px;
+                max-width: 510px;
+            }
+            .journey-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .journey-card {
+                min-height: 353px;
+                display: grid;
+                grid-template-columns: 48% 52%;
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                border-radius: 18px;
+                overflow: hidden;
+                background: #0d0e0e;
+            }
+            .journey-card.reverse {
+                grid-template-columns: 44% 56%;
+            }
+            .journey-info {
+                position: relative;
+                z-index: 1;
+                padding: 28px 30px;
+            }
+            .journey-card.light .journey-info {
+                background: #f2f1ed;
+                color: #080808;
+            }
+            .step-no {
+                margin: 0 0 10px;
+                color: var(--accent);
+                font-size: 44px;
+                line-height: 1;
+                font-weight: 800;
+            }
+            .step-label {
+                font:
+                    500 13px/1.2 ui-monospace,
+                    monospace;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+            .journey-info h3 {
+                margin: 18px 0 12px;
+                font-size: 30px;
+                line-height: 1.04;
+                letter-spacing: -0.04em;
+            }
+            .journey-info h3::after {
+                content: '';
+                display: block;
+                width: 35px;
+                height: 1px;
+                margin-top: 18px;
+                background: currentColor;
+            }
+            .journey-info p {
+                margin: 0;
+                max-width: 260px;
+                color: #c7c7c7;
+                font-size: 15px;
+                line-height: 1.48;
+            }
+            .journey-card.light .journey-info p {
+                color: #292929;
+            }
+            .journey-photo {
+                background-image: url('assets/journey-collage.png');
+                background-size: 200% 200%;
+                min-height: 100%;
+            }
+            .journey-photo.lab {
+                background-position: left top;
+            }
+            .journey-photo.dashboard {
+                background-position: right top;
+            }
+            .journey-photo.doctor {
+                background-position: left bottom;
+            }
+            .journey-photo.plan {
+                background-position: right bottom;
+            }
+            /* Membership */
+            .membership {
+                background: #060707 url('assets/membership-backdrop.png') left bottom / cover
+                    no-repeat;
+            }
+            .membership::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    90deg,
+                    rgba(6, 7, 7, 0.2),
+                    rgba(6, 7, 7, 0.88) 30%,
+                    #060707 60%
+                );
+            }
+            .membership .section-inner {
+                z-index: 2;
+            }
+            .membership-head {
+                display: block;
+                text-align: center;
+            }
+            .membership-head .section-title {
+                max-width: 920px;
+                margin-inline: auto;
+                font-size: clamp(58px, 5vw, 77px);
+                font-weight: 800;
+            }
+            .membership-layout {
+                display: block;
+                width: 100%;
+                margin-top: 42px;
+            }
+            .pricing-grid {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 20px;
+            }
+            .price-card {
+                position: relative;
+                min-width: 0;
+                min-height: 555px;
+                padding: 36px 33px 26px;
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                border-radius: 24px;
+                background: linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.13),
+                    rgba(255, 255, 255, 0.035)
+                );
+                box-shadow:
+                    0 22px 60px rgba(0, 0, 0, 0.26),
+                    inset 1px 1px 0 rgba(255, 255, 255, 0.2),
+                    inset -1px -1px 0 rgba(0, 0, 0, 0.18);
+                backdrop-filter: blur(24px) saturate(155%);
+                -webkit-backdrop-filter: blur(24px) saturate(155%);
+            }
+            .price-card.popular {
+                background: linear-gradient(
+                    155deg,
+                    rgba(255, 255, 255, 0.16),
+                    rgba(255, 128, 0, 0.065) 50%,
+                    rgba(255, 255, 255, 0.035)
+                );
+                box-shadow:
+                    0 26px 68px rgba(0, 0, 0, 0.32),
+                    0 0 44px rgba(255, 128, 0, 0.07),
+                    inset 1px 1px 0 rgba(255, 255, 255, 0.24),
+                    inset -1px -1px 0 rgba(0, 0, 0, 0.18);
+            }
+            .popular-label {
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: -15px;
+                height: 30px;
+                border-radius: 18px 18px 0 0;
+                background: var(--accent);
+                color: #fff;
+                text-align: center;
+                font:
+                    700 12px/30px ui-monospace,
+                    monospace;
+            }
+            .tier {
+                font:
+                    500 14px/1 ui-monospace,
+                    monospace;
+                letter-spacing: 0.05em;
+            }
+            .price-card h3 {
+                margin: 37px 0 25px;
+                min-height: 60px;
+                font-size: 23px;
+                line-height: 1.15;
+            }
+            .price {
+                font-size: 49px;
+                font-weight: 800;
+                letter-spacing: -0.05em;
+            }
+            .price small {
+                font-size: 16px;
+                font-weight: 400;
+                color: #999;
+                letter-spacing: 0;
+            }
+            .feature-list {
+                margin: 27px 0 80px;
+                padding: 20px 0 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.18);
+                list-style: none;
+            }
+            .feature-list li {
+                margin: 12px 0;
+                color: #d0d0d0;
+                font-size: 13px;
+            }
+            .feature-list li::before {
+                content: '✓';
+                color: var(--accent);
+                margin-right: 13px;
+            }
+            .plan-button {
+                position: absolute;
+                left: 33px;
+                right: 33px;
+                bottom: 26px;
+                min-height: 52px;
+                display: grid;
+                place-items: center;
+                border-color: rgba(255, 255, 255, 0.95);
+                background: linear-gradient(180deg, #fff 0%, #e7e7e7 100%);
+                color: var(--ink);
+                box-shadow:
+                    0 1px 2px rgba(0, 0, 0, 0.22),
+                    0 5px 12px rgba(0, 0, 0, 0.24),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+            }
+            .popular .plan-button {
+                border-color: var(--accent-border);
+                background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+                color: #fff;
+                box-shadow:
+                    var(--accent-shadow) 0 0.602187px 1.08394px -1.16667px,
+                    rgba(41, 16, 6, 0.608) 0 2.28853px 4.11936px -2.33333px,
+                    rgba(41, 16, 6, 0.3) 0 10px 18px -3.5px,
+                    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+                    inset 0 -2px 0 rgba(92, 31, 0, 0.28);
+            }
+            .plan-button:hover {
+                box-shadow:
+                    0 2px 3px rgba(0, 0, 0, 0.2),
+                    0 9px 18px rgba(0, 0, 0, 0.27),
+                    inset 0 1px 0 #fff,
+                    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+            }
+            .plan-button:active {
+                box-shadow:
+                    0 1px 2px rgba(0, 0, 0, 0.2),
+                    inset 0 2px 4px rgba(0, 0, 0, 0.12);
+            }
+            .popular .plan-button:hover {
+                box-shadow:
+                    rgba(41, 16, 6, 0.55) 0 2px 3px -1px,
+                    rgba(41, 16, 6, 0.52) 0 6px 12px -3px,
+                    rgba(41, 16, 6, 0.38) 0 16px 24px -6px,
+                    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                    inset 0 -2px 0 rgba(92, 31, 0, 0.28);
+            }
+            .popular .plan-button:active {
+                box-shadow:
+                    rgba(41, 16, 6, 0.5) 0 1px 2px,
+                    inset 0 2px 4px rgba(76, 24, 0, 0.32);
+            }
+            /* Results */
+            .results-layout {
+                display: grid;
+                grid-template-columns: 270px 1fr;
+                gap: 20px;
+            }
+            .results-intro {
+                padding-top: 10px;
+            }
+            .results-intro .section-title {
+                margin-top: 28px;
+                font-size: clamp(52px, 4.5vw, 70px);
+            }
+            .results-intro .section-copy {
+                margin-top: 28px;
+            }
+            .results-tag {
+                margin-top: 95px;
+                display: grid;
+                grid-template-columns: 55px 1fr;
+                align-items: center;
+                gap: 16px;
+                font:
+                    500 14px/1.6 ui-monospace,
+                    monospace;
+                letter-spacing: 0.08em;
+            }
+            .circle-arrow {
+                width: 53px;
+                height: 53px;
+                border: 1px solid var(--accent);
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                color: var(--accent);
+                font-size: 25px;
+            }
+            .result-mosaic {
+                display: grid;
+                grid-template-columns: repeat(6, 1fr);
+                grid-template-rows: 382px 325px;
+                gap: 14px;
+            }
+            .result-card {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                border-radius: 11px;
+                overflow: hidden;
+            }
+            .result-card:nth-child(1),
+            .result-card:nth-child(2) {
+                grid-column: span 3;
+            }
+            .result-card:nth-child(n + 3) {
+                grid-column: span 2;
+            }
+            .result-photo {
+                background-image: url('assets/results-collage.png');
+                background-size: 500% 100%;
+            }
+            .result-photo.p1 {
+                background-position: 0% center;
+            }
+            .result-photo.p2 {
+                background-position: 25% center;
+            }
+            .result-photo.p3 {
+                background-position: 50% center;
+            }
+            .result-photo.p4 {
+                background-position: 75% center;
+            }
+            .result-photo.p5 {
+                background-position: 100% center;
+            }
+            .result-info {
+                padding: 38px 32px;
+                background: linear-gradient(145deg, #171818, #0c0d0d);
+            }
+            .result-info .metric-icon {
+                font-size: 29px;
+            }
+            .result-info .metric-value {
+                font-size: 47px;
+                margin: 15px 0 10px;
+            }
+            .result-info h3 {
+                margin: 0;
+                font:
+                    500 11px/1.25 ui-monospace,
+                    monospace;
+                text-transform: uppercase;
+            }
+            .result-info blockquote {
+                margin: 43px 0 0;
+                color: #c5c5c5;
+                font-size: 13px;
+                line-height: 1.55;
+            }
+            .result-info small {
+                display: block;
+                margin-top: 27px;
+                color: #bbb;
+            }
+            /* FAQ */
+            .faq {
+                background: radial-gradient(circle at 45% 50%, #151616 0, #080909 48%, #050606 75%);
+            }
+            .faq-layout {
+                display: block;
+            }
+            .faq-intro {
+                text-align: center;
+            }
+            .faq-intro .section-title {
+                max-width: 760px;
+                margin: 22px auto 0;
+            }
+            .faq-list {
+                max-width: 720px;
+                margin: 48px auto 0;
+            }
+            .faq-list details {
+                margin: 10px 0;
+                padding: 0 24px;
+                border: 0;
+                border-radius: 24px;
+                background: linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.13),
+                    rgba(255, 255, 255, 0.035)
+                );
+                box-shadow:
+                    0 18px 50px rgba(0, 0, 0, 0.22),
+                    inset 1px 1px 0 rgba(255, 255, 255, 0.18),
+                    inset -1px -1px 0 rgba(0, 0, 0, 0.16);
+                backdrop-filter: blur(22px) saturate(150%);
+                -webkit-backdrop-filter: blur(22px) saturate(150%);
+                transition:
+                    margin 0.25s ease,
+                    background 0.25s ease,
+                    box-shadow 0.25s ease,
+                    border-radius 0.25s ease;
+            }
+            .faq-list details[open] {
+                margin: 10px 0;
+                padding-bottom: 28px;
+                border-radius: 24px;
+                background: linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.17),
+                    rgba(255, 255, 255, 0.055)
+                );
+                box-shadow:
+                    0 22px 58px rgba(0, 0, 0, 0.3),
+                    inset 1px 1px 0 rgba(255, 255, 255, 0.24),
+                    inset -1px -1px 0 rgba(0, 0, 0, 0.16);
+                backdrop-filter: blur(22px) saturate(150%);
+                -webkit-backdrop-filter: blur(22px) saturate(150%);
+            }
+            .faq-list summary {
+                min-height: 92px;
+                display: grid;
+                grid-template-columns: 50px minmax(0, 1fr) 48px;
+                align-items: center;
+                gap: 18px;
+                cursor: pointer;
+                list-style: none;
+                font-size: 23px;
+            }
+            .faq-list summary::-webkit-details-marker {
+                display: none;
+            }
+            .faq-toggle {
+                justify-self: end;
+                width: 48px;
+                height: 48px;
+                display: grid;
+                place-items: center;
+                border: 0;
+                border-radius: 0;
+                color: #fff;
+                font-size: 27px;
+                font-weight: 300;
+                transition:
+                    transform 0.25s ease,
+                    color 0.25s ease;
+            }
+            details[open] .faq-toggle {
+                color: var(--accent);
+                transform: rotate(90deg);
+            }
+            .faq-num {
+                justify-self: start;
+                color: var(--accent);
+                font:
+                    600 14px/1 ui-monospace,
+                    monospace;
+                letter-spacing: 0.08em;
+            }
+            .faq-answer {
+                max-width: 760px;
+                margin: -4px 66px 0 68px;
+                color: #d0d0d0;
+                font-size: 17px;
+                line-height: 1.65;
+            }
+
+            /* CTA + footer */
+            .final-cta {
+                min-height: 100svh;
+                display: grid;
+                place-items: center;
+                padding: 70px 3%;
+                background: #030404;
+            }
+            .cta-panel {
+                position: relative;
+                width: 100%;
+                min-height: 770px;
+                padding: 140px 5%;
+                border: 1px solid rgba(255, 255, 255, 0.27);
+                border-radius: 26px;
+                overflow: hidden;
+                background: #050606 url('assets/cta-athlete-monochrome.png') center / cover
+                    no-repeat;
+            }
+            .cta-panel::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0, transparent 62%);
+            }
+            .cta-content {
+                position: relative;
+                z-index: 1;
+                max-width: 670px;
+            }
+            .cta-content h2 {
+                margin: 0;
+                font-size: clamp(68px, 6vw, 92px);
+                line-height: 0.98;
+                letter-spacing: -0.045em;
+                text-transform: uppercase;
+            }
+            .cta-content p {
+                max-width: 430px;
+                margin: 28px 0 65px;
+                color: #ddd;
+                font-size: 21px;
+                line-height: 1.55;
+            }
+            .cta-row {
+                display: flex;
+                align-items: center;
+                gap: 28px;
+            }
+            .cta-button {
+                width: max-content;
+                min-width: 292px;
+                min-height: 52px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 16px;
+            }
+            .page-section h2,
+            .final-cta h2 {
+                font-size: 58px !important;
+                line-height: 0.98;
+                text-transform: uppercase;
+            }
+            .site-footer {
+                padding: 0 24px 24px;
+                background: transparent;
+            }
+            .footer-shell {
+                min-height: auto;
+                padding: 40px 6.25% 24px;
+                display: flex;
+                flex-direction: column;
+                border: 0;
+                border-radius: 0;
+                background: transparent;
+            }
+            .footer-grid {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 2.55fr repeat(4, 1fr);
+                gap: 56px;
+                align-items: start;
+            }
+            .footer-brand-wrap {
+                position: relative;
+            }
+            .footer-brand {
+                display: inline-block;
+                font-size: 76px;
+                line-height: 0.9;
+                font-weight: 800;
+                font-style: italic;
+                letter-spacing: -4px;
+            }
+            .footer-description {
+                max-width: 350px;
+                margin: 37px 0 0;
+                color: #aaa;
+                font-size: 21px;
+                line-height: 1.7;
+            }
+            .footer-col h3 {
+                margin: 22px 0 0;
+                color: #efefef;
+                font:
+                    500 18px/1 ui-monospace,
+                    SFMono-Regular,
+                    Menlo,
+                    Consolas,
+                    monospace;
+                letter-spacing: 0.12em;
+            }
+            .footer-col a {
+                display: block;
+                margin: 14px 0;
+                color: #aaa;
+                text-decoration: none;
+            }
+            .footer-col a:hover,
+            .footer-col a:focus-visible {
+                color: var(--accent);
+            }
+            .footer-bottom {
+                margin-top: 78px;
+                padding-top: 0;
+                border-top: 0;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                color: #a9a9a9;
+                font-size: 17px;
+            }
+            .social-links {
+                display: flex;
+                align-items: center;
+                gap: 61px;
+            }
+            .social-links a {
+                width: 32px;
+                height: 32px;
+                color: #eee;
+                text-decoration: none;
+                transition:
+                    color 0.2s ease,
+                    transform 0.2s ease;
+            }
+            .social-links a:hover {
+                color: var(--accent);
+                transform: translateY(-2px);
+            }
+            .social-links svg {
+                width: 100%;
+                height: 100%;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .social-x {
+                display: grid;
+                place-items: center;
+                font:
+                    300 43px/0.7 Arial,
+                    sans-serif;
+            }
+
+            :focus-visible {
+                outline: 3px solid #fff;
+                outline-offset: 4px;
+            }
+
+            @media (max-width: 1250px) {
+                .page-section {
+                    min-height: auto;
+                    padding-block: 70px;
+                }
+                .hero-content {
+                    width: 62vw;
+                }
+                .lead {
+                    font-size: 20px;
+                }
+                .why-grid {
+                    grid-template-columns: 46% 1fr;
+                    gap: 4%;
+                }
+                .why-image {
+                    height: 650px;
+                }
+                .optimization-top {
+                    grid-template-columns: 50% 1fr;
+                }
+                .quote-card {
+                    width: 200px;
+                }
+                .price-card {
+                    padding-inline: 25px;
+                }
+                .plan-button {
+                    left: 25px;
+                    right: 25px;
+                }
+                .results-layout {
+                    grid-template-columns: 240px 1fr;
+                }
+                .result-info {
+                    padding: 28px 20px;
+                }
+            }
+
+            @media (max-width: 980px) {
+                .nav-wrap {
+                    width: calc(100% - 32px);
+                    min-width: 0;
+                }
+                .nav {
+                    gap: 22px;
+                }
+                .nav-links {
+                    display: none;
+                }
+                .hero {
+                    min-height: 980px;
+                    background-position: center;
+                }
+                .hero::before {
+                    background:
+                        radial-gradient(
+                            circle at 50% 42%,
+                            rgba(0, 0, 0, 0.12),
+                            rgba(0, 0, 0, 0.48) 78%
+                        ),
+                        linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.18));
+                }
+                .hero-content {
+                    width: 90vw;
+                    padding-left: 0;
+                }
+                h1 {
+                    font-size: clamp(56px, 7vw, 68px);
+                }
+                .insight-card {
+                    width: 280px;
+                    right: 4vw;
+                }
+                .why-grid,
+                .optimization-top,
+                .journey-head,
+                .membership-head,
+                .faq-layout {
+                    grid-template-columns: 1fr;
+                }
+                .why-image {
+                    order: -1;
+                    height: 580px;
+                    margin-bottom: 35px;
+                }
+                .optimization-photo {
+                    min-height: 520px;
+                    margin-top: 30px;
+                }
+                .metric-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .journey-head .section-copy {
+                    margin-top: 26px;
+                }
+                .journey-grid {
+                    grid-template-columns: 1fr;
+                }
+                .membership-layout {
+                    grid-template-columns: 1fr;
+                }
+                .pricing-grid {
+                    grid-template-columns: 1fr;
+                }
+                .price-card {
+                    min-height: 500px;
+                }
+                .results-layout {
+                    grid-template-columns: 1fr;
+                }
+                .results-tag {
+                    margin: 35px 0;
+                }
+                .result-mosaic {
+                    grid-template-columns: 1fr 1fr;
+                    grid-template-rows: none;
+                }
+                .result-card,
+                .result-card:nth-child(1),
+                .result-card:nth-child(2),
+                .result-card:nth-child(n + 3) {
+                    grid-column: auto;
+                    min-height: 360px;
+                }
+                .result-card:last-child {
+                    grid-column: span 2;
+                }
+                .faq-list {
+                    margin-top: 45px;
+                }
+                .cta-panel {
+                    min-height: 720px;
+                    background-position: 62% center;
+                }
+                .footer-shell {
+                    min-height: auto;
+                    padding: 40px 7% 24px;
+                }
+                .footer-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .footer-brand-wrap {
+                    grid-column: span 2;
+                    margin-bottom: 20px;
+                }
+                .footer-col h3 {
+                    margin-top: 20px;
+                }
+                .footer-bottom {
+                    margin-top: 64px;
+                    padding-top: 0;
+                }
+            }
+
+            @media (max-width: 680px) {
+                .page-section {
+                    padding: 58px 22px 44px;
+                }
+                .nav-wrap {
+                    margin-top: 18px;
+                }
+                .nav {
+                    height: 60px;
+                    padding-left: 22px;
+                }
+                .brand {
+                    font-size: 27px;
+                }
+                .waitlist {
+                    height: 42px;
+                    padding-inline: 18px;
+                    font-size: 14px;
+                }
+                .hero {
+                    min-height: 1120px;
+                    background-position: center;
+                }
+                .hero-content {
+                    width: calc(100% - 44px);
+                    padding: 130px 0 30px;
+                }
+                h1 {
+                    font-size: clamp(31px, 10.4vw, 52px);
+                    line-height: 0.92;
+                }
+                .lead {
+                    margin-top: 28px;
+                    font-size: 18px;
+                }
+                .lead br {
+                    display: none;
+                }
+                .actions {
+                    width: max-content;
+                    max-width: 100%;
+                }
+                .primary-cta {
+                    width: max-content;
+                    max-width: 100%;
+                    min-width: 0;
+                    min-height: 52px;
+                    height: auto;
+                    padding: 14px 26px;
+                    font-size: 18px;
+                }
+                .insight-card {
+                    left: 22px;
+                    right: 22px;
+                    bottom: 26px;
+                    width: auto;
+                    min-height: auto;
+                    padding: 28px;
+                }
+                .stat {
+                    font-size: 75px;
+                }
+                .section-title,
+                .why-copy .section-title,
+                .optimization-copy .section-title,
+                .journey-head .section-title,
+                .membership-head .section-title,
+                .results-intro .section-title {
+                    font-size: clamp(45px, 13.5vw, 64px);
+                }
+                .section-copy {
+                    font-size: 17px;
+                }
+                .why-image {
+                    height: 430px;
+                    border-radius: 22px;
+                }
+                .risk-card {
+                    grid-template-columns: 135px 1fr;
+                    padding: 24px 20px;
+                }
+                .risk-number {
+                    font-size: 62px;
+                }
+                .risk-card p {
+                    padding-left: 20px;
+                    font-size: 14px;
+                }
+                .optimization-photo {
+                    min-height: 430px;
+                }
+                .quote-card {
+                    top: 18px;
+                    right: 12px;
+                    width: 184px;
+                }
+                .quote-card blockquote {
+                    font-size: 20px;
+                }
+                .metric-grid {
+                    grid-template-columns: 1fr;
+                    gap: 14px;
+                }
+                .metric-card {
+                    min-height: 250px;
+                }
+                .journey-card,
+                .journey-card.reverse {
+                    grid-template-columns: 1fr;
+                }
+                .journey-info {
+                    min-height: 330px;
+                }
+                .journey-photo {
+                    min-height: 300px;
+                }
+                .price-card {
+                    min-height: 540px;
+                }
+                .result-mosaic {
+                    grid-template-columns: 1fr;
+                }
+                .result-card,
+                .result-card:last-child {
+                    grid-column: auto;
+                    grid-template-columns: 1fr;
+                }
+                .result-photo {
+                    min-height: 300px;
+                }
+                .faq-list summary {
+                    grid-template-columns: 42px 1fr 30px;
+                    gap: 12px;
+                    font-size: 18px;
+                }
+                .faq-toggle {
+                    width: 38px;
+                    height: 38px;
+                    font-size: 22px;
+                }
+                .faq-answer {
+                    margin-left: 54px;
+                    font-size: 15px;
+                }
+                .final-cta {
+                    padding: 28px 18px;
+                }
+                .cta-panel {
+                    min-height: 800px;
+                    padding: 85px 28px;
+                    background-position: 68% center;
+                }
+                .cta-panel::before {
+                    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.75));
+                }
+                .cta-content h2 {
+                    font-size: clamp(52px, 15vw, 72px);
+                }
+                .page-section h2,
+                .final-cta h2 {
+                    font-size: clamp(42px, 12vw, 52px) !important;
+                }
+                .cta-content p {
+                    margin-bottom: 38px;
+                }
+                .cta-row {
+                    align-items: stretch;
+                    flex-direction: column;
+                }
+                .cta-button {
+                    width: 100%;
+                }
+                .site-footer {
+                    padding: 0 14px 24px;
+                }
+                .footer-shell {
+                    padding: 40px 18px 24px;
+                    border-radius: 0;
+                }
+                .footer-grid {
+                    grid-template-columns: 1fr;
+                    gap: 25px;
+                }
+                .footer-brand-wrap {
+                    grid-column: auto;
+                }
+                .footer-brand {
+                    font-size: 59px;
+                }
+                .footer-description {
+                    font-size: 18px;
+                }
+                .footer-bottom {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 35px;
+                }
+                .social-links {
+                    width: 100%;
+                    justify-content: space-between;
+                    gap: 18px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="nav-wrap">
+            <nav class="nav" aria-label="Primary navigation">
+                <a class="brand" href="#top" aria-label="Nuvora home">nuvora</a>
+                <div class="nav-links">
+                    <a href="#science">Science</a>
+                    <a href="#programs">Programs</a>
+                    <a href="#testing">Testing</a>
+                    <a href="#about">About</a>
+                    <a href="#results">Results</a>
+                </div>
+                <a
+                    class="waitlist"
+                    href="mailto:hello@nuvora.health?subject=Join%20the%20Nuvora%20waitlist">
+                    Join Waitlist
+                </a>
+            </nav>
+        </div>
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-content" id="top">
+                    <h1 id="hero-title">
+                        <span class="hero-line">Know Your Body.</span>
+                        <span class="hero-line">Live Longer.</span>
+                    </h1>
+                    <p class="lead">
+                        Get a complete picture of your health through advanced
+                        <br />
+                        testing, expert guidance, and practical plans built
+                        <br />
+                        around your life, not generic advice.
+                    </p>
+
+                    <div class="actions">
+                        <a
+                            class="primary-cta"
+                            href="mailto:hello@nuvora.health?subject=Start%20my%20assessment">
+                            <span>Start Your Assessment</span>
+                            <span class="arrow" aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <aside class="insight-card" aria-label="Early insights statistic">
+                    <p class="card-label">EARLY INSIGHTS</p>
+                    <p class="stat">81%</p>
+                    <p class="card-copy">
+                        of members discovered
+                        <br />
+                        at least one health marker
+                        <br />
+                        worth improving before it
+                        <br />
+                        became a serious concern.*
+                    </p>
+                    <p class="card-note">
+                        *Results vary by individual.
+                        <br />
+                        Your assessment highlights the
+                        <br />
+                        markers most relevant to you.
+                    </p>
+                </aside>
+            </section>
+
+            <section class="page-section why" id="science" aria-labelledby="why-title">
+                <div class="section-inner">
+                    <div class="why-grid">
+                        <div class="why-copy">
+                            <p class="kicker">Why Nuvora Exists</p>
+                            <h2 class="section-title" id="why-title">
+                                Your body
+                                <br />
+                                doesn’t fail
+                                <br />
+                                overnight.
+                            </h2>
+                            <p class="section-copy">
+                                Most health problems don’t appear suddenly.
+                                <br />
+                                They build quietly for months or years,
+                                <br />
+                                long before you ever notice symptoms.
+                                <br />
+                                The earlier you understand what’s changing
+                                <br />
+                                inside your body, the more choices you still have.
+                            </p>
+                            <div class="risk-stack">
+                                <div class="risk-card light">
+                                    <div class="risk-number">
+                                        74
+                                        <span>%</span>
+                                    </div>
+                                    <p>
+                                        Adults carry at least one metabolic risk factor without
+                                        knowing it.
+                                    </p>
+                                </div>
+                                <div class="risk-card dark">
+                                    <div class="risk-number">
+                                        80
+                                        <span>%</span>
+                                    </div>
+                                    <p>
+                                        Many chronic conditions begin years before noticeable
+                                        symptoms.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="why-image">
+                            <img
+                                src="assets/why-nuvora-athlete.png"
+                                alt="Athlete reflecting after training" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                class="page-section optimization"
+                id="programs"
+                aria-labelledby="optimization-title">
+                <div class="section-inner">
+                    <div class="optimization-top">
+                        <div class="optimization-copy">
+                            <p class="kicker">Why Optimization Matters</p>
+                            <h2 class="section-title" id="optimization-title">
+                                Small imbalances
+                                <br />
+                                today become
+                                <br />
+                                big problems
+                                <br />
+                                tomorrow.
+                            </h2>
+                            <p class="section-copy">
+                                Your body is always adapting. Stress, poor sleep,
+                                <br />
+                                nutrition gaps, and environmental factors quietly
+                                <br />
+                                change your health markers long before symptoms
+                                <br />
+                                show up.
+                            </p>
+                            <b>
+                                Optimization is about seeing it early —
+                                <br />
+                                so you can stay ahead.
+                            </b>
+                        </div>
+                        <div class="optimization-photo">
+                            <img
+                                src="assets/optimization-athlete.png"
+                                alt="Athlete preparing for a training session" />
+                            <div class="quote-card">
+                                <p class="quote-mark">“</p>
+                                <blockquote>
+                                    You can’t
+                                    <br />
+                                    improve what
+                                    <br />
+                                    you don’t
+                                    <br />
+                                    measure.
+                                </blockquote>
+                                <small>— Nuvora</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="metric-grid">
+                        <article class="metric-card outline-panel">
+                            <div class="metric-icon">♡</div>
+                            <div class="metric-value">
+                                70
+                                <span style="font-size: 0.65em">%</span>
+                            </div>
+                            <p>
+                                of adults have at least
+                                <br />
+                                one health risk factor.
+                            </p>
+                            <small>
+                                —
+                                <br />
+                                <br />
+                                And most don’t know it.
+                            </small>
+                        </article>
+                        <article class="metric-card outline-panel">
+                            <div class="metric-icon">◉</div>
+                            <div class="metric-value">
+                                68
+                                <span style="font-size: 0.65em">%</span>
+                            </div>
+                            <p>
+                                of people experience
+                                <br />
+                                preventable energy
+                                <br />
+                                and mental declines.
+                            </p>
+                            <small>
+                                —
+                                <br />
+                                <br />
+                                Often misdiagnosed
+                                <br />
+                                as “normal stress.”
+                            </small>
+                        </article>
+                        <article class="metric-card outline-panel">
+                            <div class="metric-icon">◷</div>
+                            <div class="metric-value">10–15</div>
+                            <p>
+                                years is the average gap
+                                <br />
+                                between early risk and
+                                <br />
+                                diagnosis.
+                            </p>
+                            <small>
+                                —
+                                <br />
+                                <br />
+                                That’s a decade of
+                                <br />
+                                missed opportunity.
+                            </small>
+                        </article>
+                        <article class="metric-card outline-panel">
+                            <div class="metric-icon">♢</div>
+                            <div class="metric-value">
+                                80
+                                <span style="font-size: 0.65em">%</span>
+                            </div>
+                            <p>
+                                of chronic diseases
+                                <br />
+                                are influenced by
+                                <br />
+                                modifiable factors.
+                            </p>
+                            <small>
+                                —
+                                <br />
+                                <br />
+                                Your future is still
+                                <br />
+                                in your hands.
+                            </small>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-section journey" id="testing" aria-labelledby="journey-title">
+                <div class="section-inner">
+                    <div class="journey-head">
+                        <div>
+                            <p class="kicker">How It Works</p>
+                            <h2 class="section-title" id="journey-title">
+                                Your health
+                                <br />
+                                journey, simplified.
+                            </h2>
+                        </div>
+                        <p class="section-copy">
+                            We combine advanced diagnostics, intelligent
+                            <br />
+                            analysis, and expert guidance to create a
+                            <br />
+                            plan that’s built for your biology and your life.
+                        </p>
+                    </div>
+                    <div class="journey-grid">
+                        <article class="journey-card light">
+                            <div class="journey-info">
+                                <p class="step-no">01</p>
+                                <span class="step-label">Complete Assessment</span>
+                                <h3>
+                                    We collect
+                                    <br />
+                                    the right data.
+                                </h3>
+                                <p>
+                                    Advanced lab testing, biometric measurements, and lifestyle
+                                    insights give us a complete view of your current health.
+                                </p>
+                            </div>
+                            <div
+                                class="journey-photo lab"
+                                role="img"
+                                aria-label="Blood sample collection"></div>
+                        </article>
+                        <article class="journey-card reverse">
+                            <div class="journey-info">
+                                <p class="step-no">02</p>
+                                <span class="step-label">Intelligent Analysis</span>
+                                <h3>
+                                    We find what
+                                    <br />
+                                    matters.
+                                </h3>
+                                <p>
+                                    Our AI engine analyzes 100+ biomarkers to detect patterns and
+                                    imbalances early—long before symptoms appear.
+                                </p>
+                            </div>
+                            <div
+                                class="journey-photo dashboard"
+                                role="img"
+                                aria-label="Health analytics dashboard"></div>
+                        </article>
+                        <article class="journey-card reverse">
+                            <div class="journey-info">
+                                <p class="step-no">03</p>
+                                <span class="step-label">Expert Review</span>
+                                <h3>
+                                    We add human
+                                    <br />
+                                    expertise.
+                                </h3>
+                                <p>
+                                    Licensed clinicians review your results, validate the findings,
+                                    and provide guidance tailored to your biology and goals.
+                                </p>
+                            </div>
+                            <div
+                                class="journey-photo doctor"
+                                role="img"
+                                aria-label="Clinician reviewing results"></div>
+                        </article>
+                        <article class="journey-card light">
+                            <div class="journey-info">
+                                <p class="step-no">04</p>
+                                <span class="step-label">Personalized Protocol</span>
+                                <h3>
+                                    You get your
+                                    <br />
+                                    personal plan.
+                                </h3>
+                                <p>
+                                    A clear, actionable protocol covering nutrition, supplements,
+                                    training, sleep, and lifestyle—built specifically for you.
+                                </p>
+                            </div>
+                            <div
+                                class="journey-photo plan"
+                                role="img"
+                                aria-label="Personalized nutrition plan"></div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-section membership" id="about" aria-labelledby="membership-title">
+                <div class="section-inner">
+                    <div class="membership-head">
+                        <div>
+                            <p class="kicker">Membership</p>
+                            <h2 class="section-title" id="membership-title">
+                                Choose the level of precision
+                                <br />
+                                your health deserves.
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="membership-layout">
+                        <div class="pricing-grid">
+                            <article class="price-card">
+                                <span class="tier">ESSENTIAL</span>
+                                <h3>
+                                    Foundation
+                                    <br />
+                                    for better health.
+                                </h3>
+                                <div class="price">
+                                    $129
+                                    <small>/month</small>
+                                </div>
+                                <ul class="feature-list">
+                                    <li>Core lab tests (100+ biomarkers)</li>
+                                    <li>AI insights report</li>
+                                    <li>Clinician review</li>
+                                    <li>Health dashboard</li>
+                                    <li>Email support</li>
+                                </ul>
+                                <a
+                                    class="plan-button"
+                                    href="mailto:hello@nuvora.health?subject=Essential%20membership">
+                                    Get Started
+                                </a>
+                            </article>
+                            <article class="price-card popular">
+                                <div class="popular-label">✪ MOST POPULAR</div>
+                                <span class="tier">OPTIMAL</span>
+                                <h3>
+                                    Deeper insights.
+                                    <br />
+                                    Stronger results.
+                                </h3>
+                                <div class="price">
+                                    $229
+                                    <small>/month</small>
+                                </div>
+                                <ul class="feature-list">
+                                    <li>Everything in Essential</li>
+                                    <li>Advanced lab tests (150+ biomarkers)</li>
+                                    <li>Nutrition & lifestyle analysis</li>
+                                    <li>Priority clinician support</li>
+                                    <li>Protocol customization</li>
+                                    <li>Monthly progress tracking</li>
+                                </ul>
+                                <a
+                                    class="plan-button"
+                                    href="mailto:hello@nuvora.health?subject=Optimal%20membership">
+                                    Choose Optimal
+                                </a>
+                            </article>
+                            <article class="price-card">
+                                <span class="tier">ELITE</span>
+                                <h3>
+                                    Personalized. Proactive.
+                                    <br />
+                                    Peak performance.
+                                </h3>
+                                <div class="price">
+                                    $399
+                                    <small>/month</small>
+                                </div>
+                                <ul class="feature-list">
+                                    <li>Everything in Optimal</li>
+                                    <li>Comprehensive lab panel</li>
+                                    <li>Dedicated health coach</li>
+                                    <li>Quarterly in-depth review</li>
+                                    <li>Priority concierge support</li>
+                                    <li>Advanced longevity insights</li>
+                                </ul>
+                                <a
+                                    class="plan-button"
+                                    href="mailto:hello@nuvora.health?subject=Elite%20membership">
+                                    Go Elite
+                                </a>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-section results" id="results" aria-labelledby="results-title">
+                <div class="section-inner">
+                    <div class="results-layout">
+                        <div class="results-intro">
+                            <p class="kicker">Results</p>
+                            <h2 class="section-title" id="results-title">
+                                Real results.
+                                <br />
+                                <span style="color: #bdbdbd">Real people.</span>
+                                <br />
+                                Real change.
+                            </h2>
+                            <p class="section-copy">
+                                Nuvora members see measurable improvements in energy, performance,
+                                and long-term health.
+                            </p>
+                            <div class="results-tag">
+                                <div class="circle-arrow">→</div>
+                                <span>
+                                    SCIENCE-BACKED.
+                                    <br />
+                                    HUMAN-FIRST.
+                                </span>
+                            </div>
+                        </div>
+                        <div class="result-mosaic">
+                            <article class="result-card outline-panel">
+                                <div class="result-photo p1"></div>
+                                <div class="result-info">
+                                    <div class="metric-icon">ϟ</div>
+                                    <div class="metric-value">
+                                        87
+                                        <span style="font-size: 0.65em">%</span>
+                                    </div>
+                                    <h3>More sustained energy</h3>
+                                    <blockquote>
+                                        “I feel more consistent energy throughout the day—no
+                                        crashes.”
+                                    </blockquote>
+                                    <small>— James, 34</small>
+                                </div>
+                            </article>
+                            <article class="result-card outline-panel">
+                                <div class="result-info">
+                                    <div class="metric-icon">♢</div>
+                                    <div class="metric-value">
+                                        79
+                                        <span style="font-size: 0.65em">%</span>
+                                    </div>
+                                    <h3>Improved recovery</h3>
+                                    <blockquote>
+                                        “My recovery is faster, and I can train harder without
+                                        burning out.”
+                                    </blockquote>
+                                    <small>— Sarah, 38</small>
+                                </div>
+                                <div class="result-photo p2"></div>
+                            </article>
+                            <article class="result-card outline-panel">
+                                <div class="result-photo p3"></div>
+                                <div class="result-info">
+                                    <div class="metric-icon">☾</div>
+                                    <div class="metric-value">
+                                        73
+                                        <span style="font-size: 0.65em">%</span>
+                                    </div>
+                                    <h3>Better sleep quality</h3>
+                                    <blockquote>
+                                        “Deeper sleep, better focus, and I wake up actually rested.”
+                                    </blockquote>
+                                    <small>— Michael, 41</small>
+                                </div>
+                            </article>
+                            <article class="result-card outline-panel">
+                                <div class="result-photo p4"></div>
+                                <div class="result-info">
+                                    <div class="metric-icon">◉</div>
+                                    <div class="metric-value">
+                                        84
+                                        <span style="font-size: 0.65em">%</span>
+                                    </div>
+                                    <h3>Improved mental clarity</h3>
+                                    <blockquote>
+                                        “Clearer thinking, better decisions, less brain fog.”
+                                    </blockquote>
+                                    <small>— Emma, 37</small>
+                                </div>
+                            </article>
+                            <article class="result-card outline-panel">
+                                <div class="result-photo p5"></div>
+                                <div class="result-info">
+                                    <div class="metric-icon">♡</div>
+                                    <div class="metric-value">
+                                        81
+                                        <span style="font-size: 0.65em">%</span>
+                                    </div>
+                                    <h3>Long-term health score</h3>
+                                    <blockquote>
+                                        “My biomarkers improved across the board. I finally feel in
+                                        control.”
+                                    </blockquote>
+                                    <small>— David, 50</small>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-section faq" id="faq" aria-labelledby="faq-title">
+                <div class="section-inner faq-layout">
+                    <div class="faq-intro">
+                        <p class="kicker">FAQ</p>
+                        <h2 class="section-title" id="faq-title">
+                            Clarity for
+                            <br />
+                            <span class="lime-text">every</span>
+                            question.
+                        </h2>
+                    </div>
+                    <div class="faq-list">
+                        <details>
+                            <summary>
+                                <span class="faq-num">01</span>
+                                <b>What is Nuvora?</b>
+                                <span class="faq-toggle" aria-hidden="true">&rarr;</span>
+                            </summary>
+                            <p class="faq-answer">
+                                Nuvora is a science-backed health optimization platform that
+                                combines advanced diagnostics, AI analysis, and expert clinician
+                                review to help you improve your health and performance.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span class="faq-num">02</span>
+                                <span>How does the testing process work?</span>
+                                <span class="faq-toggle" aria-hidden="true">&rarr;</span>
+                            </summary>
+                            <p class="faq-answer">
+                                We coordinate your lab testing, securely analyze the results, and
+                                turn your biomarkers into clear next steps.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span class="faq-num">03</span>
+                                <span>How is my data analyzed?</span>
+                                <span class="faq-toggle" aria-hidden="true">&rarr;</span>
+                            </summary>
+                            <p class="faq-answer">
+                                Our analysis finds patterns across your biomarkers, lifestyle, and
+                                goals, then a clinician validates the findings.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span class="faq-num">04</span>
+                                <span>Who reviews my results?</span>
+                                <span class="faq-toggle" aria-hidden="true">&rarr;</span>
+                            </summary>
+                            <p class="faq-answer">
+                                Licensed clinicians review your results and shape the
+                                recommendations in your personal plan.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span class="faq-num">05</span>
+                                <span>How often should I test?</span>
+                                <span class="faq-toggle" aria-hidden="true">&rarr;</span>
+                            </summary>
+                            <p class="faq-answer">
+                                Your recommended cadence depends on your goals and plan, with most
+                                members retesting periodically to track change.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span class="faq-num">06</span>
+                                <span>Is my data secure and private?</span>
+                                <span class="faq-toggle" aria-hidden="true">&rarr;</span>
+                            </summary>
+                            <p class="faq-answer">
+                                Yes. Nuvora is designed around strong privacy practices and secure
+                                handling of personal health information.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span class="faq-num">07</span>
+                                <span>Can Nuvora replace my doctor?</span>
+                                <span class="faq-toggle" aria-hidden="true">&rarr;</span>
+                            </summary>
+                            <p class="faq-answer">
+                                No. Nuvora supports proactive health decisions but does not replace
+                                your primary doctor or emergency medical care.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>
+                                <span class="faq-num">08</span>
+                                <span>What if I have more questions?</span>
+                                <span class="faq-toggle" aria-hidden="true">&rarr;</span>
+                            </summary>
+                            <p class="faq-answer">
+                                Contact our support team and we’ll help you understand the program,
+                                testing, or membership options.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <section class="final-cta" aria-labelledby="cta-title">
+                <div class="cta-panel">
+                    <div class="cta-content">
+                        <h2 id="cta-title">
+                            Ready to
+                            <br />
+                            optimize your
+                            <br />
+                            <span class="lime-text">health?</span>
+                        </h2>
+                        <p>
+                            Join thousands who are taking control
+                            <br />
+                            of their health with Nuvora.
+                        </p>
+                        <div class="cta-row">
+                            <a
+                                class="cta-button"
+                                href="mailto:hello@nuvora.health?subject=Get%20started">
+                                <span>GET STARTED</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-shell">
+                <div class="footer-grid">
+                    <div class="footer-brand-wrap">
+                        <div class="footer-brand">nuvora</div>
+                        <p class="footer-description">
+                            Science-backed health insights
+                            <br />
+                            to help you perform, recover,
+                            <br />
+                            and live better.
+                        </p>
+                    </div>
+                    <div class="footer-col"><h3>PRODUCT</h3></div>
+                    <div class="footer-col"><h3>RESOURCES</h3></div>
+                    <div class="footer-col"><h3>COMPANY</h3></div>
+                    <div class="footer-col"><h3>LEGAL</h3></div>
+                </div>
+                <div class="footer-bottom">
+                    <span>© 2026 Nuvora Labs. All rights reserved.</span>
+                    <div class="social-links" aria-label="Social media links">
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <circle
+                                    cx="17.5"
+                                    cy="6.5"
+                                    r=".8"
+                                    fill="currentColor"
+                                    stroke="none"></circle>
+                            </svg>
+                        </a>
+                        <a class="social-x" href="#" aria-label="X">X</a>
+                        <a href="#" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="2.5" y="5" width="19" height="14" rx="4"></rect>
+                                <path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"></path>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="1"></rect>
+                                <path d="M7.5 10v7M7.5 7.4v.1M11 17v-7m0 3c.8-2 5-2.2 5 1v3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <script>
+            const navWrap = document.querySelector('.nav-wrap');
+            const updateNavbar = () => navWrap.classList.toggle('is-scrolled', window.scrollY > 24);
+            updateNavbar();
+            window.addEventListener('scroll', updateNavbar, { passive: true });
+
+            const questions = [...document.querySelectorAll('.faq-list details')];
+            questions.forEach(question => {
+                question.addEventListener('toggle', () => {
+                    if (question.open) {
+                        questions.forEach(item => {
+                            if (item !== question) item.open = false;
+                        });
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>
