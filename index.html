@@ -472,6 +472,9 @@
             .lime-text {
                 color: var(--accent);
             }
+            .brand-text {
+                color: var(--accent);
+            }
             .outline-panel {
                 border: 1px solid rgba(255, 255, 255, 0.23);
                 background: linear-gradient(
@@ -591,18 +594,38 @@
                 height: 100%;
                 object-fit: cover;
                 object-position: 63% center;
-                -webkit-mask-image: radial-gradient(
-                    ellipse 88% 96% at 58% 44%,
-                    #000 54%,
-                    rgba(0, 0, 0, 0.92) 66%,
-                    transparent 100%
-                );
-                mask-image: radial-gradient(
-                    ellipse 88% 96% at 58% 44%,
-                    #000 54%,
-                    rgba(0, 0, 0, 0.92) 66%,
-                    transparent 100%
-                );
+                -webkit-mask-image:
+                    linear-gradient(
+                        90deg,
+                        transparent 0%,
+                        #000 16%,
+                        #000 72%,
+                        transparent 100%
+                    ),
+                    linear-gradient(
+                        180deg,
+                        transparent 0%,
+                        #000 8%,
+                        #000 70%,
+                        transparent 100%
+                    );
+                -webkit-mask-composite: source-in;
+                mask-image:
+                    linear-gradient(
+                        90deg,
+                        transparent 0%,
+                        #000 16%,
+                        #000 72%,
+                        transparent 100%
+                    ),
+                    linear-gradient(
+                        180deg,
+                        transparent 0%,
+                        #000 8%,
+                        #000 70%,
+                        transparent 100%
+                    );
+                mask-composite: intersect;
             }
             .quote-card {
                 position: absolute;
@@ -702,8 +725,10 @@
             /* How it works */
             .journey-head {
                 display: grid;
-                grid-template-columns: 57% 1fr;
+                grid-template-columns: minmax(0, 1fr) minmax(360px, 480px);
                 align-items: end;
+                justify-content: space-between;
+                gap: clamp(48px, 8vw, 130px);
                 margin-bottom: 32px;
             }
             .journey-head .section-title {
@@ -711,33 +736,70 @@
             }
             .journey-head .section-copy {
                 margin: 0 0 13px;
-                max-width: 510px;
+                width: 100%;
+                max-width: 480px;
+                justify-self: end;
             }
             .journey-grid {
                 display: grid;
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(10, minmax(0, 1fr));
                 gap: 10px;
+                align-items: stretch;
             }
             .journey-card {
-                min-height: 353px;
+                grid-column: span 5;
+                height: 353px;
                 display: grid;
                 grid-template-columns: 48% 52%;
                 border: 1px solid rgba(255, 255, 255, 0.22);
-                border-radius: 18px;
+                border-radius: 22px;
                 overflow: hidden;
-                background: #0d0e0e;
+                background: linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.1),
+                    rgba(255, 255, 255, 0.018)
+                );
+                box-shadow:
+                    0 22px 58px rgba(0, 0, 0, 0.28),
+                    inset 1px 1px 0 rgba(255, 255, 255, 0.17),
+                    inset -1px -1px 0 rgba(0, 0, 0, 0.18);
+                backdrop-filter: blur(20px) saturate(145%);
+                -webkit-backdrop-filter: blur(20px) saturate(145%);
             }
             .journey-card.reverse {
-                grid-template-columns: 44% 56%;
+                grid-template-columns: 40% 60%;
+            }
+            .journey-card:nth-child(3) {
+                grid-column: span 4;
+                height: 300px;
+                grid-template-columns: 48% 52%;
+            }
+            .journey-card:nth-child(4) {
+                grid-column: span 6;
+                height: 300px;
+                grid-template-columns: 46% 54%;
             }
             .journey-info {
                 position: relative;
                 z-index: 1;
-                padding: 28px 30px;
+                padding: 30px;
+            }
+            .journey-card:not(.light) .journey-info {
+                background: linear-gradient(
+                    145deg,
+                    rgba(16, 17, 17, 0.86),
+                    rgba(16, 17, 17, 0.56)
+                );
+                box-shadow:
+                    inset 1px 1px 0 rgba(255, 255, 255, 0.12),
+                    inset -1px -1px 0 rgba(0, 0, 0, 0.2);
+                backdrop-filter: blur(24px) saturate(145%);
+                -webkit-backdrop-filter: blur(24px) saturate(145%);
             }
             .journey-card.light .journey-info {
-                background: #f2f1ed;
+                background: linear-gradient(145deg, #fbfaf7 0%, #e9e8e3 100%);
                 color: #080808;
+                box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.95);
             }
             .step-no {
                 margin: 0 0 10px;
@@ -759,14 +821,6 @@
                 line-height: 1.04;
                 letter-spacing: -0.04em;
             }
-            .journey-info h3::after {
-                content: '';
-                display: block;
-                width: 35px;
-                height: 1px;
-                margin-top: 18px;
-                background: currentColor;
-            }
             .journey-info p {
                 margin: 0;
                 max-width: 260px;
@@ -778,21 +832,26 @@
                 color: #292929;
             }
             .journey-photo {
-                background-image: url('assets/journey-collage.png');
-                background-size: 200% 200%;
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-position: center;
                 min-height: 100%;
             }
             .journey-photo.lab {
-                background-position: left top;
+                background-image: url('assets/journey-lab-v2.png');
+                background-position: 52% center;
             }
             .journey-photo.dashboard {
-                background-position: right top;
+                background-image: url('assets/journey-dashboard-v2.png');
+                background-position: center;
             }
             .journey-photo.doctor {
-                background-position: left bottom;
+                background-image: url('assets/journey-clinician-v2.png');
+                background-position: 58% center;
             }
             .journey-photo.plan {
-                background-position: right bottom;
+                background-image: url('assets/journey-protocol-v2.png');
+                background-position: center;
             }
             /* Membership */
             .membership {
@@ -974,89 +1033,73 @@
             }
             /* Results */
             .results-layout {
-                display: grid;
-                grid-template-columns: 270px 1fr;
-                gap: 20px;
+                display: block;
             }
             .results-intro {
-                padding-top: 10px;
+                padding: 0 0 42px;
+                text-align: center;
             }
             .results-intro .section-title {
-                margin-top: 28px;
+                margin-top: 20px;
                 font-size: clamp(52px, 4.5vw, 70px);
-            }
-            .results-intro .section-copy {
-                margin-top: 28px;
-            }
-            .results-tag {
-                margin-top: 95px;
-                display: grid;
-                grid-template-columns: 55px 1fr;
-                align-items: center;
-                gap: 16px;
-                font:
-                    500 14px/1.6 ui-monospace,
-                    monospace;
-                letter-spacing: 0.08em;
-            }
-            .circle-arrow {
-                width: 53px;
-                height: 53px;
-                border: 1px solid var(--accent);
-                border-radius: 50%;
-                display: grid;
-                place-items: center;
-                color: var(--accent);
-                font-size: 25px;
             }
             .result-mosaic {
                 display: grid;
-                grid-template-columns: repeat(6, 1fr);
+                width: 100%;
+                grid-template-columns: repeat(12, minmax(0, 1fr));
                 grid-template-rows: 382px 325px;
-                gap: 14px;
+                gap: 10px;
             }
             .result-card {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
-                border-radius: 11px;
+                border-radius: 18px;
                 overflow: hidden;
             }
             .result-card:nth-child(1),
             .result-card:nth-child(2) {
-                grid-column: span 3;
+                grid-column: span 6;
             }
             .result-card:nth-child(n + 3) {
-                grid-column: span 2;
+                grid-column: span 4;
             }
             .result-photo {
-                background-image: url('assets/results-collage.png');
-                background-size: 500% 100%;
+                min-width: 0;
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-position: center;
             }
             .result-photo.p1 {
-                background-position: 0% center;
-            }
-            .result-photo.p2 {
-                background-position: 25% center;
-            }
-            .result-photo.p3 {
+                background-image: url('assets/results-energy-v2.png');
                 background-position: 50% center;
             }
+            .result-photo.p2 {
+                background-image: url('assets/results-recovery-v2.png');
+                background-position: 50% center;
+            }
+            .result-photo.p3 {
+                background-image: url('assets/results-sleep-v2.png');
+                background-position: center;
+            }
             .result-photo.p4 {
-                background-position: 75% center;
+                background-image: url('assets/results-clarity-v2.png');
+                background-position: 46% center;
             }
             .result-photo.p5 {
-                background-position: 100% center;
+                background-image: url('assets/results-longevity-v2.png');
+                background-position: center;
             }
             .result-info {
-                padding: 38px 32px;
+                min-width: 0;
+                padding: 28px 26px;
                 background: linear-gradient(145deg, #171818, #0c0d0d);
             }
             .result-info .metric-icon {
-                font-size: 29px;
+                font-size: 26px;
             }
             .result-info .metric-value {
-                font-size: 47px;
-                margin: 15px 0 10px;
+                font-size: 45px;
+                margin: 10px 0 8px;
             }
             .result-info h3 {
                 margin: 0;
@@ -1066,15 +1109,16 @@
                 text-transform: uppercase;
             }
             .result-info blockquote {
-                margin: 43px 0 0;
+                margin: 25px 0 0;
                 color: #c5c5c5;
                 font-size: 13px;
-                line-height: 1.55;
+                line-height: 1.48;
             }
             .result-info small {
                 display: block;
-                margin-top: 27px;
+                margin-top: 18px;
                 color: #bbb;
+                font-size: 12px;
             }
             /* FAQ */
             .faq {
@@ -1182,7 +1226,6 @@
 
             /* CTA + footer */
             .final-cta {
-                min-height: 100svh;
                 display: grid;
                 place-items: center;
                 padding: 70px 3%;
@@ -1191,8 +1234,7 @@
             .cta-panel {
                 position: relative;
                 width: 100%;
-                min-height: 770px;
-                padding: 140px 5%;
+                padding: 60px 5%;
                 border: 1px solid rgba(255, 255, 255, 0.27);
                 border-radius: 26px;
                 overflow: hidden;
@@ -1219,7 +1261,6 @@
             }
             .cta-content p {
                 max-width: 430px;
-                margin: 28px 0 65px;
                 color: #ddd;
                 font-size: 21px;
                 line-height: 1.55;
@@ -1384,9 +1425,6 @@
                     left: 25px;
                     right: 25px;
                 }
-                .results-layout {
-                    grid-template-columns: 240px 1fr;
-                }
                 .result-info {
                     padding: 28px 20px;
                 }
@@ -1449,8 +1487,18 @@
                 .journey-head .section-copy {
                     margin-top: 26px;
                 }
+                .journey-head {
+                    gap: 0;
+                }
                 .journey-grid {
                     grid-template-columns: 1fr;
+                }
+                .journey-card,
+                .journey-card:nth-child(3),
+                .journey-card:nth-child(4) {
+                    grid-column: 1 / -1;
+                    height: auto;
+                    min-height: 360px;
                 }
                 .membership-layout {
                     grid-template-columns: 1fr;
@@ -1460,12 +1508,6 @@
                 }
                 .price-card {
                     min-height: 500px;
-                }
-                .results-layout {
-                    grid-template-columns: 1fr;
-                }
-                .results-tag {
-                    margin: 35px 0;
                 }
                 .result-mosaic {
                     grid-template-columns: 1fr 1fr;
@@ -1615,7 +1657,9 @@
                     min-height: 250px;
                 }
                 .journey-card,
-                .journey-card.reverse {
+                .journey-card.reverse,
+                .journey-card:nth-child(3),
+                .journey-card:nth-child(4) {
                     grid-template-columns: 1fr;
                 }
                 .journey-info {
@@ -1786,7 +1830,7 @@
                             <h2 class="section-title" id="why-title">
                                 Your body
                                 <br />
-                                doesn’t fail
+                                doesn’t <span class="brand-text">fail</span>
                                 <br />
                                 overnight.
                             </h2>
@@ -1846,7 +1890,7 @@
                                 <br />
                                 today become
                                 <br />
-                                big problems
+                                <span class="brand-text">big problems</span>
                                 <br />
                                 tomorrow.
                             </h2>
@@ -1978,7 +2022,7 @@
                             <h2 class="section-title" id="journey-title">
                                 Your health
                                 <br />
-                                journey, simplified.
+                                journey, <span class="brand-text">simplified.</span>
                             </h2>
                         </div>
                         <p class="section-copy">
@@ -2000,8 +2044,8 @@
                                     the right data.
                                 </h3>
                                 <p>
-                                    Advanced lab testing, biometric measurements, and lifestyle
-                                    insights give us a complete view of your current health.
+                                    Lab testing, biometrics, and lifestyle data create a complete
+                                    picture of your health.
                                 </p>
                             </div>
                             <div
@@ -2019,8 +2063,8 @@
                                     matters.
                                 </h3>
                                 <p>
-                                    Our AI engine analyzes 100+ biomarkers to detect patterns and
-                                    imbalances early—long before symptoms appear.
+                                    We analyze 100+ biomarkers to uncover meaningful patterns before
+                                    symptoms appear.
                                 </p>
                             </div>
                             <div
@@ -2038,8 +2082,8 @@
                                     expertise.
                                 </h3>
                                 <p>
-                                    Licensed clinicians review your results, validate the findings,
-                                    and provide guidance tailored to your biology and goals.
+                                    Clinicians validate your results and tailor guidance to your
+                                    goals.
                                 </p>
                             </div>
                             <div
@@ -2057,8 +2101,8 @@
                                     personal plan.
                                 </h3>
                                 <p>
-                                    A clear, actionable protocol covering nutrition, supplements,
-                                    training, sleep, and lifestyle—built specifically for you.
+                                    A focused protocol for nutrition, supplements, training, sleep,
+                                    and lifestyle—built around you.
                                 </p>
                             </div>
                             <div
@@ -2078,7 +2122,7 @@
                             <h2 class="section-title" id="membership-title">
                                 Choose the level of precision
                                 <br />
-                                your health deserves.
+                                <span class="brand-text">your health deserves.</span>
                             </h2>
                         </div>
                     </div>
@@ -2170,24 +2214,10 @@
                         <div class="results-intro">
                             <p class="kicker">Results</p>
                             <h2 class="section-title" id="results-title">
-                                Real results.
+                                Real people.
                                 <br />
-                                <span style="color: #bdbdbd">Real people.</span>
-                                <br />
-                                Real change.
+                                <span class="brand-text">Real change.</span>
                             </h2>
-                            <p class="section-copy">
-                                Nuvora members see measurable improvements in energy, performance,
-                                and long-term health.
-                            </p>
-                            <div class="results-tag">
-                                <div class="circle-arrow">→</div>
-                                <span>
-                                    SCIENCE-BACKED.
-                                    <br />
-                                    HUMAN-FIRST.
-                                </span>
-                            </div>
                         </div>
                         <div class="result-mosaic">
                             <article class="result-card outline-panel">
