@@ -6,6 +6,7 @@
         <meta name="description" content="Nuvora preventive health testing and guidance." />
         <title>Nuvora — Know Your Body</title>
         <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+        <script>document.documentElement.classList.add('js')</script>
         <link rel="stylesheet" href="styles.css" />
     </head>
     <body>
@@ -53,7 +54,7 @@
 
                 <aside class="insight-card" aria-label="Early insights statistic">
                     <p class="card-label">EARLY INSIGHTS</p>
-                    <p class="stat">81%</p>
+                    <p class="stat"><span data-count="81">0</span>%</p>
                     <p class="card-copy">
                         of members discovered
                         <br />
@@ -100,7 +101,7 @@
                             <div class="risk-stack">
                                 <div class="risk-card light">
                                     <div class="risk-number">
-                                        74
+                                        <span data-count="74">0</span>
                                         <span>%</span>
                                     </div>
                                     <p>
@@ -110,7 +111,7 @@
                                 </div>
                                 <div class="risk-card dark">
                                     <div class="risk-number">
-                                        80
+                                        <span data-count="80">0</span>
                                         <span>%</span>
                                     </div>
                                     <p>
@@ -184,7 +185,7 @@
                         <article class="metric-card outline-panel">
                             <div class="metric-icon">♡</div>
                             <div class="metric-value">
-                                70
+                                <span data-count="70">0</span>
                                 <span style="font-size: 0.65em">%</span>
                             </div>
                             <p>
@@ -202,7 +203,7 @@
                         <article class="metric-card outline-panel">
                             <div class="metric-icon">◉</div>
                             <div class="metric-value">
-                                68
+                                <span data-count="68">0</span>
                                 <span style="font-size: 0.65em">%</span>
                             </div>
                             <p>
@@ -243,7 +244,7 @@
                         <article class="metric-card outline-panel">
                             <div class="metric-icon">♢</div>
                             <div class="metric-value">
-                                80
+                                <span data-count="80">0</span>
                                 <span style="font-size: 0.65em">%</span>
                             </div>
                             <p>
@@ -479,7 +480,7 @@
                                 <div class="result-info">
                                     <div class="metric-icon">ϟ</div>
                                     <div class="metric-value">
-                                        87
+                                        <span data-count="87">0</span>
                                         <span style="font-size: 0.65em">%</span>
                                     </div>
                                     <h3>More sustained energy</h3>
@@ -494,7 +495,7 @@
                                 <div class="result-info">
                                     <div class="metric-icon">♢</div>
                                     <div class="metric-value">
-                                        79
+                                        <span data-count="79">0</span>
                                         <span style="font-size: 0.65em">%</span>
                                     </div>
                                     <h3>Improved recovery</h3>
@@ -511,7 +512,7 @@
                                 <div class="result-info">
                                     <div class="metric-icon">☾</div>
                                     <div class="metric-value">
-                                        73
+                                        <span data-count="73">0</span>
                                         <span style="font-size: 0.65em">%</span>
                                     </div>
                                     <h3>Better sleep quality</h3>
@@ -526,7 +527,7 @@
                                 <div class="result-info">
                                     <div class="metric-icon">◉</div>
                                     <div class="metric-value">
-                                        84
+                                        <span data-count="84">0</span>
                                         <span style="font-size: 0.65em">%</span>
                                     </div>
                                     <h3>Improved mental clarity</h3>
@@ -541,7 +542,7 @@
                                 <div class="result-info">
                                     <div class="metric-icon">♡</div>
                                     <div class="metric-value">
-                                        81
+                                        <span data-count="81">0</span>
                                         <span style="font-size: 0.65em">%</span>
                                     </div>
                                     <h3>Long-term health score</h3>
@@ -572,7 +573,7 @@
                         <details>
                             <summary>
                                 <span class="faq-num">01</span>
-                                <b>What is Nuvora?</b>
+                                <span>What is Nuvora?</span>
                                 <span class="faq-toggle" aria-hidden="true">&rarr;</span>
                             </summary>
                             <p class="faq-answer">
@@ -703,13 +704,16 @@
                             and live better.
                         </p>
                     </div>
-                    <div class="footer-col"><h3>PROGRAMS</h3></div>
-                    <div class="footer-col"><h3>TESTING</h3></div>
-                    <div class="footer-col"><h3>SCIENCE</h3></div>
-                    <div class="footer-col"><h3>ABOUT</h3></div>
+                    <div class="footer-col"><h3><a href="#programs">PROGRAMS</a></h3></div>
+                    <div class="footer-col"><h3><a href="#testing">TESTING</a></h3></div>
+                    <div class="footer-col"><h3><a href="#science">SCIENCE</a></h3></div>
+                    <div class="footer-col"><h3><a href="#about">ABOUT</a></h3></div>
                 </div>
                 <div class="footer-bottom">
-                    <span>© 2026 Nuvora Labs. All rights reserved.</span>
+                    <span>
+                        © 2026 Nuvora Labs. All rights reserved. Built by
+                        <a class="credit-link" href="https://dannykinz.com" target="_blank" rel="noopener">Danny Kinz</a>
+                    </span>
                     <div class="social-links" aria-label="Social media links">
                         <a href="#" aria-label="Instagram">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -740,6 +744,6 @@
                 </div>
             </div>
         </footer>
-        <script src="script.js" defer></script>
+        <script src="script.js" type="module"></script>
     </body>
 </html>
