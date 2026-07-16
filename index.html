@@ -740,6 +740,10 @@
                 max-width: 480px;
                 justify-self: end;
             }
+            .journey-title-line {
+                display: block;
+                white-space: nowrap;
+            }
             .journey-grid {
                 display: grid;
                 grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -1078,7 +1082,7 @@
                 background-position: 50% center;
             }
             .result-photo.p3 {
-                background-image: url('assets/results-sleep-v2.png');
+                background-image: url('assets/results-sleep-human-v3.png');
                 background-position: center;
             }
             .result-photo.p4 {
@@ -1086,7 +1090,7 @@
                 background-position: 46% center;
             }
             .result-photo.p5 {
-                background-image: url('assets/results-longevity-v2.png');
+                background-image: url('assets/results-longevity-human-v3.png');
                 background-position: center;
             }
             .result-info {
@@ -1286,12 +1290,15 @@
                 text-transform: uppercase;
             }
             .site-footer {
-                padding: 0 24px 24px;
+                padding: 0 4.45vw 24px;
                 background: transparent;
             }
             .footer-shell {
+                width: 100%;
+                max-width: 1440px;
                 min-height: auto;
-                padding: 40px 6.25% 24px;
+                margin: 0 auto;
+                padding: 40px 0 24px;
                 display: flex;
                 flex-direction: column;
                 border: 0;
@@ -1301,7 +1308,7 @@
             .footer-grid {
                 width: 100%;
                 display: grid;
-                grid-template-columns: 2.55fr repeat(4, 1fr);
+                grid-template-columns: minmax(360px, 1fr) repeat(4, max-content);
                 gap: 56px;
                 align-items: start;
             }
@@ -1333,6 +1340,9 @@
                     Consolas,
                     monospace;
                 letter-spacing: 0.12em;
+            }
+            .footer-col {
+                justify-self: end;
             }
             .footer-col a {
                 display: block;
@@ -1532,10 +1542,13 @@
                 }
                 .footer-shell {
                     min-height: auto;
-                    padding: 40px 7% 24px;
+                    padding: 40px 0 24px;
                 }
                 .footer-grid {
                     grid-template-columns: 1fr 1fr;
+                }
+                .footer-col {
+                    justify-self: start;
                 }
                 .footer-brand-wrap {
                     grid-column: span 2;
@@ -1725,15 +1738,18 @@
                     width: 100%;
                 }
                 .site-footer {
-                    padding: 0 14px 24px;
+                    padding: 0 22px 24px;
                 }
                 .footer-shell {
-                    padding: 40px 18px 24px;
+                    padding: 40px 0 24px;
                     border-radius: 0;
                 }
                 .footer-grid {
                     grid-template-columns: 1fr;
                     gap: 25px;
+                }
+                .journey-title-line {
+                    white-space: normal;
                 }
                 .footer-brand-wrap {
                     grid-column: auto;
@@ -2021,8 +2037,9 @@
                             <p class="kicker">How It Works</p>
                             <h2 class="section-title" id="journey-title">
                                 Your health
-                                <br />
-                                journey, <span class="brand-text">simplified.</span>
+                                <span class="journey-title-line">
+                                    journey, <span class="brand-text">simplified.</span>
+                                </span>
                             </h2>
                         </div>
                         <p class="section-copy">
